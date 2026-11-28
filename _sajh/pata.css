@@ -1,7 +1,8 @@
 /* খবর-পাতা ৩: সরল, পাকা ছাঁচ (চেতন, ২৮ নভে ২০২৬ দুপুর; অনুপ দার নির্দেশ ১২:৪৫)
    পটে খবরের নিজের ছবি, ওপরে হালকা আবরণ (ছবি ~৭৫-৮০% দেখা যায়, আবরণ ~২০-২৫%);
    বাঁয়ে চৌকো বড় কাগজ; কাগজের ওপরে কাগজের নাম আর তথ্য; নিচে বাংলা লেখা; মাথার ওপরে বিষয়।
-   রশ্মি, মানচিত্র, গাঢ় রং, উল্টানো ফিতে বাদ। উনি ডানে দাঁড়ান (বোর্ডের ডানের ~৩৫%, মাথা ~৩০% থেকে নিচে)। */
+   রশ্মি, মানচিত্র, গাঢ় রং, উল্টানো ফিতে বাদ। "#" বাদ (১২:৫৫): খবর বদল উনার হাতে, প্রতি পাতায় নিজের লেখা।
+   উনি ডানে দাঁড়ান (বোর্ডের ডানের ~৩৫%, মাথা ~৩০% থেকে নিচে)। */
 
 @font-face{font-family:"Hind Siliguri";font-weight:500;font-display:block;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
 @font-face{font-family:"Hind Siliguri";font-weight:700;font-display:block;src:url(fonts/hind-siliguri-bengali-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
@@ -54,10 +55,9 @@ body{font-family:"Hind Siliguri",sans-serif;color:var(--sada);position:relative;
 .upore h1{font-weight:700;font-size:5vh;line-height:1.2;text-shadow:0 .3vh 1.2vh rgba(0,0,0,.6)}
 
 /* ── চলা: সংযত ── */
-.bodol{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.bodol.lukano{opacity:0;transform:translateY(1.6vh)}
 body.dekha .kagoj{animation:ase .8s cubic-bezier(.2,.8,.2,1) both}
 body.dekha .kagoj-matha{animation:ase .6s .15s both}
+body.dekha .niche,body.dekha .upore{animation:ase .6s .3s both}
 @keyframes ase{from{opacity:0;transform:translateY(4vh)}to{opacity:1;transform:none}}
 body.thir *,body.thir *::before,body.thir *::after{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
