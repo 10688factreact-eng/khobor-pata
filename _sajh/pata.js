@@ -6,7 +6,7 @@
   var THIR = !!Q.get('thir'); if (THIR) B.classList.add('thir');
   var ab = parseFloat(Q.get('abaran')); if (ab >= 0 && ab <= 0.6) document.documentElement.style.setProperty('--abaran', ab);
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  var frem = document.querySelector('.kagoj'), img = frem && frem.querySelector('img');
+  var frem = document.querySelector('.kagoj'), img = frem && frem.querySelector('.kagoj-bhitor'), chhobi = frem && frem.querySelector('img');
   var GHUR = parseInt(Q.get('ghur') || B.dataset.ghur || '1', 10); if (isNaN(GHUR)) GHUR = 1;   // কতবার নামা-ওঠা (০ = নামা নয়)
   var SHURU = parseFloat(Q.get('shuru') || B.dataset.shuru || '10');        // পাতা আসার কত সেকেন্ড পরে
   var T = [];
@@ -45,7 +45,7 @@
     P.push(setTimeout(ek, 2500));                         // পাতা আসার পরে একটু থেমে শুরু
   }
   function shuru() { B.classList.remove('dekha'); void B.offsetWidth; B.classList.add('dekha'); cholo(); pala(); }
-  if (img && !img.complete) img.addEventListener('load', function () { if (document.visibilityState === 'visible') cholo(); });
+  if (chhobi && !chhobi.complete) chhobi.addEventListener('load', function () { if (document.visibilityState === 'visible') cholo(); });
   if (document.visibilityState === 'visible') shuru();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') shuru(); else { thamo(); palaThamo(); } });
 })();

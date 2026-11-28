@@ -1,4 +1,4 @@
-/* খবর-পাতা ৩: সরল, পাকা ছাঁচ (চেতন, ২৮ নভে ২০২৬ দুপুর; অনুপ দার নির্দেশ ১২:৪৫)
+/* খবর-পাতা ৪ (১৩:২২: কাগজ বড়, একটু নিচে-ডানে; স্ক্রিনশট চেতনের; তিন রঙের দাগ)। আগে খবর-পাতা ৩: সরল, পাকা ছাঁচ (চেতন, ২৮ নভে ২০২৬ দুপুর; অনুপ দার নির্দেশ ১২:৪৫)
    পটে খবরের নিজের ছবি, ওপরে হালকা আবরণ (ছবি ~৭৫-৮০% দেখা যায়, আবরণ ~২০-২৫%);
    বাঁয়ে চৌকো বড় কাগজ; কাগজের ওপরে কাগজের নাম আর তথ্য; নিচে বাংলা লেখা; মাথার ওপরে বিষয়।
    রশ্মি, মানচিত্র, গাঢ় রং, উল্টানো ফিতে বাদ। "#" বাদ (১২:৫৫): খবর বদল উনার হাতে, প্রতি পাতায় নিজের লেখা।
@@ -29,7 +29,7 @@ body{font-family:"Hind Siliguri",sans-serif;color:var(--sada);position:relative;
     rgba(18,14,10,var(--abaran))}
 
 /* ── কাগজের ওপরে: নম্বর, কাগজের নাম, তথ্য ── */
-.kagoj-matha{position:absolute;left:3vw;top:6.2vh;z-index:3;display:flex;align-items:center;gap:1vw;height:6.6vh;
+.kagoj-matha{position:absolute;left:4.5vw;top:8.6vh;z-index:3;display:flex;align-items:center;gap:1vw;height:6.6vh;
   padding:0 1.6vw 0 .6vh;border-radius:99px;background:var(--kach);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   box-shadow:0 .8vh 2vh rgba(0,0,0,.25)}
 .kagoj-matha .nombor{width:5.4vh;height:5.4vh;border-radius:50%;display:grid;place-items:center;background:var(--jhak);
@@ -38,20 +38,26 @@ body{font-family:"Hind Siliguri",sans-serif;color:var(--sada);position:relative;
 .kagoj-matha .tottho{font-weight:500;font-size:2.8vh;color:var(--narm);white-space:nowrap}
 .kagoj-matha .bindu{width:.7vh;height:.7vh;border-radius:50%;background:var(--narm)}
 
-/* ── কাগজ: অনুপ দার স্ক্রিনশট যে মাপের, বোর্ডে সেই মাপে (১৯২০ চওড়া পর্দা ধরে, ১৩:০৬); খোপের চেয়ে লম্বা হলে
-   নিজে আস্তে খবরের শেষ পর্যন্ত নেমে আবার শিরোনামে ফেরে (১২:৫৭)। মাপ যন্ত্র বসায় (--k-w, --k-h, --n-top) ── */
-.kagoj{position:absolute;left:3vw;top:14.4vh;width:var(--k-w,46vw);height:var(--k-h,66vh);z-index:2;border-radius:.9vw;overflow:hidden;background:#fff;
+/* ── কাগজ (১৩:২২): আরও বড়, একটু নিচে আর ডানে; প্রথমে লোগো-শিরোনাম-ছবি, তারপর নিজে আস্তে খবরের শেষ পর্যন্ত নেমে
+   আবার শিরোনামে ফেরে (১২:৫৭)। স্ক্রিনশট চেতন নিজে তোলে। মাপ যন্ত্র বসায় (--k-w, --k-h, --n-top) ── */
+.kagoj{position:absolute;left:4.5vw;top:16.2vh;width:var(--k-w,51vw);height:var(--k-h,66.4vh);z-index:2;border-radius:.9vw;overflow:hidden;background:#fff;
   box-shadow:0 2.6vh 6vh rgba(0,0,0,.45),0 0 0 .35vh rgba(255,255,255,.9)}
-.kagoj img{display:block;width:100%;height:auto;transform:translateY(0);will-change:transform}
+.kagoj-bhitor{transform:translateY(0);will-change:transform}
+.kagoj img{display:block;width:100%;height:auto}
+/* বিকল্প: সাইট ঠিকমতো না উঠলে ওপরের স্ক্রিনশটের নিচে চেতনের নিজের লেখা, কাগজের মতো করে, জোড় না বোঝা যায় */
+.baki{background:var(--baki-pot,#fff);color:#1b1b1b;font-family:var(--baki-font,Georgia,"Times New Roman",serif);font-size:var(--baki-akar,1.05vw);line-height:1.6;padding:1.2em var(--baki-dan,7%) 2.5em var(--baki-ba,7%)}
+.baki p{margin:0 0 1.1em}
+.baki mark{color:#111;padding:0 .15em;border-radius:.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.baki .h{background:#FFE600}.baki .k{background:#FFB020}.baki .s{background:#9BF05A}
 
 /* ── কাগজের নিচে বাংলা ── */
-.niche{position:absolute;left:3vw;top:var(--n-top,82.6vh);width:49vw;z-index:3;display:flex;gap:1vw;align-items:stretch}
+.niche{position:absolute;left:4.5vw;top:var(--n-top,84.4vh);width:52vw;z-index:3;display:flex;gap:1vw;align-items:stretch}
 .niche::before{content:"";flex:none;width:.6vw;border-radius:99px;background:var(--jhak);margin:.6vh 0 .9vh}
-.niche p{font-weight:700;font-size:4.8vh;line-height:1.2}
+.niche p{font-weight:700;font-size:4.4vh;line-height:1.2}   /* এক লাইনে: বড়জোর ~৪৬ অক্ষর (কার-ফলা ধরে); যন্ত্র বেশি হলে সাবধান করে */
 .niche{filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.55))}
 
 /* ── মাথার ওপরে: বিষয় ── */
-.upore{position:absolute;left:55vw;top:6.2vh;width:38vw;z-index:3}
+.upore{position:absolute;left:58vw;top:6.2vh;width:34vw;z-index:3}
 .upore small{display:inline-block;font-weight:700;font-size:2.5vh;letter-spacing:.04em;color:var(--sada);
   background:var(--jhak);border-radius:.4vw;padding:.5vh .8vw .2vh;margin-bottom:1.1vh}
 .upore h1{font-weight:700;font-size:5vh;line-height:1.2}
