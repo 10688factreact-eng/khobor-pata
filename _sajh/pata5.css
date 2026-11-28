@@ -1,0 +1,133 @@
+/* খবর-পাতা ৫ (চেতন, ২৮ নভে ২০২৬ সন্ধ্যা; অনুপ দার নির্দেশ ১৭:৩৪)। সাজ ৪-এর পাতা (pata.css) যেমন ছিল তেমন থাকে; এটা নতুন পাতার জন্য।
+   বদল: মাথার ওপরে চ্যানেলের নাম আর অনুপ দার নাম (আগের নড়াচড়া সমেত); খবরের বড় কথা (লাল ফিতে + বড় লেখা) নেমে এল কাগজের নিচে;
+   দিন ছোট আর একটু দূরে। নতুন দুই পাতা: ভিডিওর পাতা আর ছবির পাতা; কাগজের ভেতরের ভিডিও (নামতে নামতে থেমে চলে)।
+   উনি বোর্ডের ডানে দাঁড়ান (ডানের ~৩৫%, মাথা ~৩০% উচ্চতা থেকে নিচে)। */
+
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:block;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:block;src:url(fonts/hind-siliguri-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Noto Sans Bengali";font-weight:700;font-display:block;src:url(fonts/noto-sans-bengali-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Noto Sans Bengali";font-weight:700;font-display:block;src:url(fonts/noto-sans-bengali-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{--jhak:#E8492E;--sada:#FFFFFF;--narm:rgba(255,255,255,.82);--kach:rgba(14,12,10,.46);--abaran:.22}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#111}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--sada);position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* ── পটের ছবি আর আবরণ (সাজ ৪-এর মতো) ── */
+.pot{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#3a3f46 0%,#1b1e22 60%,#101214 100%)}
+.pot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pot-xy,50% 50%);
+  transform:scale(1.02);animation:dhire 40s ease-in-out infinite alternate}
+.pot.jhapsa img{filter:blur(2.2vh) saturate(1.1);transform:scale(1.12);animation:dhire2 40s ease-in-out infinite alternate}
+@keyframes dhire{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+@keyframes dhire2{from{transform:scale(1.12)}to{transform:scale(1.2)}}
+.pot::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(10,8,6,.38) 0%,rgba(10,8,6,.12) 52%,rgba(10,8,6,0) 70%),
+    linear-gradient(0deg,rgba(10,8,6,.40) 0%,rgba(10,8,6,0) 30%),
+    linear-gradient(180deg,rgba(10,8,6,.22) 0%,rgba(10,8,6,0) 28%),
+    rgba(18,14,10,var(--abaran))}
+
+/* ── কাগজের ওপরে: নম্বর আর কাগজের নাম ── */
+.kagoj-matha{position:absolute;left:4.5vw;top:6.2vh;z-index:3;display:flex;align-items:center;gap:1vw;height:6.6vh;
+  padding:0 1.6vw 0 .6vh;border-radius:99px;background:var(--kach);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 .8vh 2vh rgba(0,0,0,.25)}
+.kagoj-matha .nombor{width:5.4vh;height:5.4vh;border-radius:50%;display:grid;place-items:center;background:var(--jhak);
+  font-weight:700;font-size:3.5vh;line-height:1;padding-top:.4vh}
+.kagoj-matha .naam{font-weight:700;font-size:3.3vh;white-space:nowrap}
+
+/* ── কাগজ (সাজ ৪-এর মাপ) ── */
+.kagoj{position:absolute;left:4.5vw;top:16.2vh;width:var(--k-w,51vw);height:var(--k-h,66.4vh);z-index:2;border-radius:.9vw;overflow:hidden;background:#fff;
+  box-shadow:0 2.6vh 6vh rgba(0,0,0,.45),0 0 0 .35vh rgba(255,255,255,.9)}
+.kagoj-bhitor{transform:translateY(0);will-change:transform}
+.kagoj .dhakon{position:relative}
+.kagoj .dhakon>img{display:block;width:100%;height:auto}
+.baki{background:var(--baki-pot,#fff);color:#1b1b1b;font-family:var(--baki-font,Georgia,"Times New Roman",serif);font-size:var(--baki-akar,1.05vw);line-height:1.6;padding:1.2em var(--baki-dan,7%) 2.5em var(--baki-ba,7%)}
+.baki p{margin:0 0 1.1em}
+.baki mark{color:#111;padding:0 .15em;border-radius:.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.baki .h{background:#FFE600}.baki .k{background:#FFB020}.baki .s{background:#9BF05A}
+
+/* ── খবরের বড় কথা, কাগজের নিচে (১৭:৩৪): ওপরের লেখার ধাঁচেই — লাল ফিতে + বড় এক লাইন ── */
+.niche{position:absolute;left:4.5vw;top:var(--n-top,84.8vh);width:57vw;z-index:3;filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.6))}
+.niche small,.brand small{display:inline-block;font-weight:700;font-size:2.4vh;letter-spacing:.03em;color:var(--sada);
+  background:var(--jhak);border-radius:.4vw;padding:.45vh .8vw .15vh;margin-bottom:.8vh}
+.niche h2{font-weight:700;font-size:4.7vh;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:clip}
+
+/* ── মাথার ওপরে: অনুপ দার নাম (লাল ফিতে) আর চ্যানেলের নাম (বড়) ── */
+.brand{position:absolute;left:58vw;top:6.2vh;z-index:3;filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.6))}
+.brand h1{font-weight:700;font-size:5.6vh;line-height:1.12;white-space:nowrap;letter-spacing:.01em}
+
+/* ── দিন: ছোট, ডানের কোণে আরও ওপরে, মাথার ওপরের লেখা থেকে দূরে (১৭:৩৪) ── */
+.din{position:absolute;right:2.6vw;top:2.4vh;z-index:3;display:flex;align-items:center;gap:1.1vw;height:4.2vh;padding:0 1vw;border-radius:99px;
+  background:var(--kach);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+.din b{font-weight:700;font-size:2.15vh}
+.din span{font-family:"Hind Siliguri",sans-serif;font-weight:500;font-size:2vh;color:var(--narm);letter-spacing:.02em}
+
+/* ── পালা করে নড়া (সাজ ৪-এর মতো): ফিতে → নিচের লেখা → মাথার ওপরের লেখা ── */
+.kagoj-matha .naam,.niche h2,.brand h1{color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,#fff 0%,#fff 36%,#FFD27A 50%,#fff 64%,#fff 100%);background-size:260% 100%;background-position:100% 0}
+.nache.kagoj-matha .naam,.nache.niche h2,.nache.brand h1{animation:jhilik 1.8s ease-in-out}
+@keyframes jhilik{from{background-position:100% 0}to{background-position:0 0}}
+.nache.kagoj-matha .nombor,.nache.niche small,.nache.brand small{animation:phole .9s cubic-bezier(.3,1.4,.4,1)}
+@keyframes phole{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+
+/* ── ভিডিওর পাতা: বড় ভিডিও, বাকি সাজ খবরের পাতার মতো ── */
+.bhidio-ghor{position:absolute;left:4.5vw;top:17vh;z-index:2;width:min(53vw,calc(64vh * var(--ar,1.7778)));aspect-ratio:var(--ar,1.7778);
+  border-radius:.9vw;overflow:hidden;background:#000;box-shadow:0 2.6vh 6vh rgba(0,0,0,.5),0 0 0 .35vh rgba(255,255,255,.9)}
+.bhidio-ghor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.bhidio-ghor.x-khop{top:16.2vh;width:34vw;height:66vh;aspect-ratio:auto;background:#000}
+.bhidio-ghor.x-khop iframe{left:0;top:0;width:550px;height:100%;transform-origin:0 0;transform:scale(var(--x-gun,1))}
+
+/* ভিডিও (চেতনের খেলনা): আগে আওয়াজ ছাড়া নিজে চলে; ছুঁলে আওয়াজ; আবার ছুঁলে থামা/চলা; শেষে শেষ ছবিতে থেমে থাকে */
+.khelna video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:1;transition:opacity .6s}
+.bhitor-bhidio{position:absolute;z-index:2;overflow:hidden;border-radius:var(--bb-r,1.2%)}
+.bhitor-bhidio video{opacity:0;object-fit:cover}
+.bhitor-bhidio.dekha video{opacity:1}
+.chhoan{position:absolute;inset:0;z-index:3;cursor:pointer}
+.chhoan .boro{position:absolute;left:50%;top:50%;width:min(22%,16vh);aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;
+  background:rgba(232,73,46,.92);box-shadow:0 0 0 .7vh rgba(255,255,255,.85),0 1.4vh 4vh rgba(0,0,0,.5);display:grid;place-items:center;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.4,1)}
+.chhoan .boro svg{width:46%;height:46%;fill:#fff}
+.chhoan .boro .ta{display:none}
+.khelna.thama .chhoan .boro,.khelna.atke .chhoan .boro{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.khelna.thama .chhoan .boro .cho,.khelna.atke .chhoan .boro .cho{display:block}
+.khelna .chhoan .boro .cho{display:block}
+.khelna.jhilik .chhoan .boro{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.khelna.jhilik .chhoan .boro .cho{display:none}.khelna.jhilik .chhoan .boro .ta{display:block}
+.chhoan .awaj{position:absolute;right:2.2%;bottom:3.5%;width:min(9%,7.4vh);aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.62);
+  box-shadow:0 0 0 .35vh rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.chhoan .awaj svg{width:56%;height:56%;fill:#fff}
+.chhoan .awaj .on{display:none}
+.khelna.chup.cholche .chhoan .awaj{opacity:1;animation:dhuk 2.4s ease-in-out infinite}
+.khelna.awaj-elo .chhoan .awaj{opacity:1;animation:none}
+.khelna.awaj-elo .chhoan .awaj .off{display:none}.khelna.awaj-elo .chhoan .awaj .on{display:block}
+.khelna.awaj-gelo .chhoan .awaj{opacity:0;transition:opacity 1.2s}
+@keyframes dhuk{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* যাচাইয়ের ফিতে: ছবি/ভিডিও পুরনো বা অন্য জায়গার হলে স্পষ্ট লেখা (কড়া শর্ত, ১৬:৫২) */
+.jachai{position:absolute;left:1.6%;top:2.4%;z-index:4;font-weight:700;font-size:2.4vh;color:#111;background:#FFC83D;border-radius:.45vw;padding:.5vh .8vw .2vh;
+  box-shadow:0 .6vh 1.6vh rgba(0,0,0,.35)}
+.kagoj .jachai{left:auto;right:1.6%}
+.dabi{position:absolute;right:1.6%;top:2.4%;z-index:4;font-weight:700;font-size:2.8vh;color:#fff;background:var(--jhak);border-radius:.45vw;padding:.5vh 1vw .2vh;
+  box-shadow:0 .6vh 1.6vh rgba(0,0,0,.35)}
+
+/* ── ছবির পাতা: জোরালো ছবি প্রায় গোটা বোর্ড জুড়ে (উনার জায়গা বাদ), ধীরে কাছে আসা, ক্ষতির জায়গায় লাল গোল দাগ ── */
+.chhobi-ghor{position:absolute;left:4.5vw;top:15vh;width:53vw;height:67vh;z-index:2;border-radius:.9vw;overflow:hidden;background:#000;
+  box-shadow:0 2.6vh 6vh rgba(0,0,0,.5),0 0 0 .35vh rgba(255,255,255,.9)}
+.chhobi-nora{position:absolute;inset:0;transform-origin:var(--gol-x,50%) var(--gol-y,50%);transform:scale(1);will-change:transform}
+.chhobi-nora img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--gol-x,50%) var(--gol-y,50%)}
+.chhobi-nora .gol{position:absolute;left:var(--gol-x,50%);top:var(--gol-y,50%);width:var(--gol-w,12%);aspect-ratio:1;border-radius:50%;
+  border:.8vh solid #FF2D2D;box-shadow:0 0 1.4vh rgba(255,40,40,.9),inset 0 0 1.2vh rgba(255,40,40,.6);transform:translate(-50%,-50%) scale(1);opacity:0}
+body.thir .chhobi-nora .gol{opacity:1}
+.chhobi-ghor.dag .gol{animation:gol-ase .9s cubic-bezier(.2,1.3,.4,1) forwards,gol-jhal 2.2s .9s ease-in-out infinite}
+@keyframes gol-ase{from{opacity:0;transform:translate(-50%,-50%) scale(2.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes gol-jhal{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}50%{opacity:.7;transform:translate(-50%,-50%) scale(1.07)}}
+.chhobi-ghor figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:6vh 1.6vw 1.6vh;font-weight:700;font-size:2.5vh;line-height:1.3;white-space:nowrap;overflow:hidden;
+  background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,0) 100%);text-shadow:0 .2vh .6vh rgba(0,0,0,.6)}
+.chhobi-ghor figcaption i{font-style:normal;color:var(--narm);padding:0 .5vw}
+.chhobi-ghor.thir .chhobi-nora{transition:none!important}
+
+/* ── চলা: সংযত ── */
+body.dekha .kagoj,body.dekha .bhidio-ghor,body.dekha .chhobi-ghor{animation:ase .8s cubic-bezier(.2,.8,.2,1) both}
+body.dekha .kagoj-matha{animation:ase .6s .15s both}
+body.dekha .niche,body.dekha .brand{animation:ase .6s .3s both}
+@keyframes ase{from{opacity:0;transform:translateY(4vh)}to{opacity:1;transform:none}}
+body.thir *,body.thir *::before,body.thir *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
