@@ -1,6 +1,6 @@
 // খবর-পাতা ৩ (চেতন, ২৮ নভে ২০২৬): পাতা চোখে এলে কাগজ উঠে আসে; কিছুক্ষণ পরে কাগজ নিজে আস্তে আস্তে
 // খবরের শেষ পর্যন্ত নামে, তারপর আস্তে শিরোনামে ফেরে (১২:৫৭)। কতবার: <body data-ghur="১ বা ২">।
-// "#" বা টোকায় কিছু বদলায় না; খবর বদল অনুপ দার হাতে (১২:৫৫)।
+// "#" বা টোকায় কিছু বদলায় না; খবর বদল অনুপ দার হাতে (১২:৫৫)। তিনটে লেখা পালা করে একটু নড়ে (১৩:০৯)।
 (function () {
   var B = document.body, Q = new URLSearchParams(location.search);
   var THIR = !!Q.get('thir'); if (THIR) B.classList.add('thir');
@@ -30,8 +30,22 @@
     }
     T.push(setTimeout(name, SHURU * 1000));
   }
-  function shuru() { B.classList.remove('dekha'); void B.offsetWidth; B.classList.add('dekha'); cholo(); }
+  // পালা করে নড়া: ওপরের ফিতে → নিচের লেখা → মাথার ওপরের লেখা → আবার… (প্রতিটা ~১.৬ সেকেন্ড, মাঝে ফাঁক)
+  var PALA = ['.kagoj-matha', '.niche', '.upore'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
+  var FAK = parseFloat(Q.get('fak') || B.dataset.fak || '3.5'), P = [];
+  function palaThamo() { P.forEach(clearTimeout); P = []; PALA.forEach(function (e) { e.classList.remove('nache'); }); }
+  function pala() {
+    palaThamo(); if (THIR || !PALA.length) return;
+    var i = 0;
+    function ek() {
+      var e = PALA[i % PALA.length]; i++;
+      e.classList.remove('nache'); void e.offsetWidth; e.classList.add('nache');
+      P.push(setTimeout(function () { e.classList.remove('nache'); P.push(setTimeout(ek, FAK * 1000)); }, 1700));
+    }
+    P.push(setTimeout(ek, 2500));                         // পাতা আসার পরে একটু থেমে শুরু
+  }
+  function shuru() { B.classList.remove('dekha'); void B.offsetWidth; B.classList.add('dekha'); cholo(); pala(); }
   if (img && !img.complete) img.addEventListener('load', function () { if (document.visibilityState === 'visible') cholo(); });
   if (document.visibilityState === 'visible') shuru();
-  document.addEventListener('visibilitychange', function () { document.visibilityState === 'visible' ? shuru() : thamo(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') shuru(); else { thamo(); palaThamo(); } });
 })();

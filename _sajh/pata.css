@@ -47,13 +47,32 @@ body{font-family:"Hind Siliguri",sans-serif;color:var(--sada);position:relative;
 /* ── কাগজের নিচে বাংলা ── */
 .niche{position:absolute;left:3vw;top:var(--n-top,82.6vh);width:49vw;z-index:3;display:flex;gap:1vw;align-items:stretch}
 .niche::before{content:"";flex:none;width:.6vw;border-radius:99px;background:var(--jhak);margin:.6vh 0 .9vh}
-.niche p{font-weight:700;font-size:4.8vh;line-height:1.2;text-shadow:0 .3vh 1.2vh rgba(0,0,0,.55)}
+.niche p{font-weight:700;font-size:4.8vh;line-height:1.2}
+.niche{filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.55))}
 
 /* ── মাথার ওপরে: বিষয় ── */
 .upore{position:absolute;left:55vw;top:6.2vh;width:38vw;z-index:3}
 .upore small{display:inline-block;font-weight:700;font-size:2.5vh;letter-spacing:.04em;color:var(--sada);
   background:var(--jhak);border-radius:.4vw;padding:.5vh .8vw .2vh;margin-bottom:1.1vh}
-.upore h1{font-weight:700;font-size:5vh;line-height:1.2;text-shadow:0 .3vh 1.2vh rgba(0,0,0,.6)}
+.upore h1{font-weight:700;font-size:5vh;line-height:1.2}
+.upore{filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.6))}
+
+/* ── দিন: বার বাংলায়, তারিখ ইংরেজিতে (১৩:০৯), ডানের কোণে মাথার ওপরে ── */
+.din{position:absolute;right:4vw;top:6.2vh;z-index:3;display:flex;align-items:center;gap:.8vw;height:5vh;padding:0 1.2vw;border-radius:99px;
+  background:var(--kach);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+.din b{font-weight:700;font-size:2.7vh}
+.din span{font-weight:500;font-size:2.5vh;color:var(--narm);letter-spacing:.02em}
+
+/* ── পালা করে নড়া (১৩:০৯): ওপরের ফিতে → নিচের লেখা → মাথার ওপরের লেখা, একটা থামলে কয়েক সেকেন্ড পরে পরেরটা ──
+   লেখার ওপর দিয়ে সোনালি ঝলক বয়ে যায়, নম্বর/ফিতে একটু ফুলে ওঠে, নিচের লাল দাগ ভরে ওঠে */
+.kagoj-matha .naam,.niche p,.upore h1{color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,#fff 0%,#fff 36%,#FFD27A 50%,#fff 64%,#fff 100%);background-size:260% 100%;background-position:100% 0}
+.nache.kagoj-matha .naam,.nache.niche p,.nache.upore h1{animation:jhilik 1.8s ease-in-out}
+@keyframes jhilik{from{background-position:100% 0}to{background-position:0 0}}
+.nache.kagoj-matha .nombor,.nache.upore small{animation:phole .9s cubic-bezier(.3,1.4,.4,1)}
+@keyframes phole{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+.nache.niche::before{animation:bhore 1.4s ease-out;transform-origin:top}
+@keyframes bhore{0%{transform:scaleY(.15);background:#FFD27A}60%{background:#FFD27A}100%{transform:scaleY(1);background:var(--jhak)}}
 
 /* ── চলা: সংযত ── */
 body.dekha .kagoj{animation:ase .8s cubic-bezier(.2,.8,.2,1) both}
