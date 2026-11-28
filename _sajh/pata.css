@@ -1,0 +1,127 @@
+/* খবর-পাতা ২: অনুপ দার ৭৫ ইঞ্চি বোর্ডের পাতা (চেতন, ২৮ নভে ২০২৬ দুপুর)
+   উনার নির্দেশ (১২:১৭): বোর্ড → ক্যামেরা → এডিট → মোবাইল ঘুরে যা টেকে, শুধু তাই। ভারী, গভীর, বড়;
+   সূক্ষ্ম দানা, সরু রেখা, ছোট ঢেউ নয়। সবসময় কিছু না কিছু চলছে। খবর বদল উনার হাতে (টেনে সরানো),
+   খবরের ভেতরের গ্রাফিক্স বদল প্রম্পটারের "#"-এ (অ্যাপের বদলের আগে পর্যন্ত বোর্ডে এক টোকায়)।
+   ফ্রেম (১১:০৭-এর পাকা): উনি ডানে, ডানের ~৩৫%, মাথা ~৩০% উচ্চতা থেকে নিচে।
+   জায়গা: কার্ড x3–43vw y15–71vh · মাথার ফিতে x3–43vw y7–13.5vh · বড় লাইন x3–55vw y74–95vh ·
+   গ্রাফিক্সের মঞ্চ (মাথার ওপরে) x46–93vw y7–29vh · পেছনের চলমান পট পুরো পাতা। */
+
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:block;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:700;font-display:block;src:url(fonts/hind-siliguri-bengali-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:block;src:url(fonts/hind-siliguri-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Hind Siliguri";font-weight:700;font-display:block;src:url(fonts/hind-siliguri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Bhari";font-weight:800;font-display:block;src:url(fonts/noto-serif-bengali-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Bhari";font-weight:800;font-display:block;src:url(fonts/noto-serif-bengali-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+body[data-rong="bali"]{--pot1:#F0E4C9;--pot2:#D6BD92;--kali:#22160C;--narm:#6A5032;--jhak:#C5321C;--sona:#E0A53A;--gaar:#2A1B0F;--gaar-lekha:#F8EDD7;
+  --mati:#C9AE80;--hl1:#D99A5B;--hl2:#C88E6E;--rekha:rgba(34,22,12,.35);--chhaya:rgba(50,30,10,.45)}
+body[data-rong="koko"]{--pot1:#9A6E4E;--pot2:#5E3F2A;--kali:#FFF3E0;--narm:#F0D3AE;--jhak:#FF6A3D;--sona:#FFC35A;--gaar:#24160B;--gaar-lekha:#FFF1DC;
+  --mati:#7C5940;--hl1:#B98252;--hl2:#A0715A;--rekha:rgba(255,243,224,.40);--chhaya:rgba(15,8,2,.55)}
+body[data-rong="teal"]{--pot1:#D2E5E4;--pot2:#93BABE;--kali:#0B272D;--narm:#3A5E64;--jhak:#D3401F;--sona:#E8A93A;--gaar:#0E2C33;--gaar-lekha:#E9F6F5;
+  --mati:#8CB2B0;--hl1:#D7A866;--hl2:#C49478;--rekha:rgba(11,39,45,.35);--chhaya:rgba(5,30,35,.45)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{font-family:"Hind Siliguri",sans-serif;color:var(--kali);position:relative;-webkit-user-select:none;user-select:none;
+  background:radial-gradient(70vw 80vh at 50% 50%,var(--pot1) 0%,var(--pot2) 100%)}
+body::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(90vw 95vh at 50% 48%,transparent 55%,rgba(0,0,0,.22) 100%)}
+
+/* ── পেছনের চলমান পট ── */
+.pot{position:absolute;inset:0;z-index:0;overflow:hidden}
+.pot svg{position:absolute;inset:0;width:100%;height:100%}
+.pot .nora{transform-box:view-box;transform-origin:49% 50%;animation:kenburns 38s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.16) translate(-1.5%,1%)}}
+.manchitro .desh{fill:var(--mati);fill-opacity:.55;stroke:var(--kali);stroke-opacity:.30;stroke-width:2.4}
+.manchitro .desh-a{fill:var(--hl1);fill-opacity:.85}
+.manchitro .desh-b{fill:var(--hl2);fill-opacity:.65}
+.manchitro .desh-naam{fill:var(--kali);font-family:"Bhari",serif;font-weight:800;opacity:.38}
+.roshmi{transform-box:view-box;animation:ghora 70s linear infinite}
+.roshmi line{stroke:var(--sona);stroke-width:14;stroke-opacity:.22;stroke-linecap:round}
+@keyframes ghora{to{transform:rotate(360deg)}}
+.chinho .bindu{fill:var(--jhak)}
+.chinho .dheu{fill:none;stroke:var(--jhak);stroke-width:9;transform-box:fill-box;transform-origin:center;opacity:0;animation:dheu 3s ease-out infinite}
+.chinho .dheu2{animation-delay:1s}.chinho .dheu3{animation-delay:2s}
+@keyframes dheu{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(1.9)}}
+
+/* ── মাথার ফিতে: লোগো / বিষয় / তারিখ পালা করে উল্টে ── */
+.tiker{position:absolute;left:3vw;top:6.4vh;width:40vw;height:7.2vh;z-index:6}
+.tiker-ghor{position:absolute;inset:0;perspective:60vw}
+.tiker-nom .tiker-ghor{left:6.2vw}
+.tiker-ghor>div{position:absolute;inset:0;display:flex;align-items:center;gap:1vw;padding:0 1.3vw;border-radius:.7vw;
+  background:var(--gaar);color:var(--gaar-lekha);font-weight:700;font-size:3.4vh;
+  backface-visibility:hidden;transform-origin:50% 50% -3.4vh;transform:rotateX(90deg);opacity:0;
+  transition:transform .65s cubic-bezier(.3,.7,.2,1),opacity .4s;box-shadow:0 1vh 2vh var(--chhaya)}
+.tiker-ghor>div.ache{transform:rotateX(0);opacity:1}
+.tiker-ghor>div.gelo{transform:rotateX(-90deg);opacity:0}
+.tiker img{height:5.2vh;max-width:16vw;object-fit:contain;background:#fff;border-radius:.35vw;padding:.4vh .5vw;flex:none}
+.tiker b{font-family:"Bhari",serif;font-weight:800;font-size:3.6vh;padding-top:.6vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── কাগজের কার্ড ── */
+.kagoj{position:absolute;left:3vw;top:15.2vh;width:40vw;height:56vh;z-index:4}
+.kagoj-frem{position:absolute;inset:0;border-radius:1vw;overflow:hidden;background:#fff;
+  border-top:1vh solid var(--kagoj-rong);box-shadow:0 2.5vh 5vh var(--chhaya),0 .6vh 1.2vh rgba(0,0,0,.25)}
+.kagoj-frem img{display:block;width:100%;transform:translateY(0);will-change:transform}
+.nombor{position:absolute;left:0;top:-1.9vh;z-index:7;width:11vh;height:11vh;border-radius:50%;display:grid;place-items:center;
+  background:var(--jhak);color:#fff;font-family:"Bhari",serif;font-weight:800;font-size:7vh;line-height:1;padding-top:.9vh;
+  box-shadow:0 0 0 .8vh var(--pot1),0 1.2vh 2.4vh var(--chhaya)}
+
+/* ── বড় লাইন (প্রতি ধাপে বদলায়) ── */
+.phita{position:absolute;left:3vw;top:74vh;width:51.5vw;height:21vh;z-index:5;display:flex;gap:1.2vw;align-items:flex-start}
+.phita::before{content:"";flex:none;width:.9vw;height:15vh;border-radius:99px;background:var(--jhak);margin-top:.8vh}
+.phita p{font-family:"Bhari",serif;font-weight:800;font-size:6.2vh;line-height:1.24;color:var(--kali)}
+.phita p span{display:inline-block;opacity:0;transform:scale(1.7) translateY(-1vh);filter:blur(8px);
+  transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .35s,filter .45s;transition-delay:calc(var(--i)*.12s)}
+.phita.ache p span{opacity:1;transform:none;filter:none}
+
+/* ── গ্রাফিক্সের মঞ্চ (মাথার ওপরে) ── */
+.mancha{position:absolute;left:46vw;top:6.8vh;width:47vw;height:22.5vh;z-index:5}
+.drishyo{position:absolute;inset:0;display:flex;align-items:center;gap:1.6vw;padding:1.6vh 2vw;border-radius:1vw;
+  background:var(--gaar);color:var(--gaar-lekha);box-shadow:0 2vh 4vh var(--chhaya);
+  opacity:0;transform:translateY(-4vh) scale(.92);transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .45s}
+.drishyo.ache{opacity:1;transform:none}
+.drishyo.gelo{opacity:0;transform:translateY(5vh) scale(.95);transition-duration:.45s}
+.sonkhya .shonkho{font-family:"Bhari",serif;font-weight:800;font-size:15vh;line-height:1;color:var(--sona);padding-top:1.4vh;white-space:nowrap}
+.sonkhya .lebel{font-weight:700;font-size:3.9vh;line-height:1.2}
+.sonkhya .lebel small{display:block;font-weight:500;font-size:2.7vh;opacity:.75;margin-top:.6vh}
+.chhap{justify-content:center}
+.chhap .chhap-lekha{flex:none;font-family:"Bhari",serif;font-weight:800;font-size:9.5vh;line-height:1;color:#FF5A3C;padding:1.6vh 1.8vw .4vh;
+  border:.8vh solid #FF5A3C;border-radius:1vw;transform:rotate(-7deg);opacity:1}
+.drishyo.ache .chhap-lekha{animation:chhap .55s .25s cubic-bezier(.3,1.4,.4,1) both}
+@keyframes chhap{0%{transform:rotate(-7deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+.chhap .lebel{font-weight:700;font-size:3.8vh;line-height:1.25;max-width:24vw}
+.somoy{padding:2vh 2.6vw}
+.somoy .rekha-ghor{position:relative;flex:1;height:100%}
+.somoy .rekha{position:absolute;left:0;right:0;top:46%;height:.9vh;border-radius:99px;background:var(--gaar-lekha);transform-origin:left;transform:scaleX(1)}
+.drishyo.ache .somoy .rekha,.drishyo.ache.somoy .rekha{animation:rekha 1.2s .15s ease-out both}
+@keyframes rekha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.somoy .bindu-ghor{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transform:translateX(-50%)}
+.somoy .tarikh{font-weight:700;font-size:3vh;opacity:.9;white-space:nowrap}
+.somoy .gol{width:4.6vh;height:4.6vh;border-radius:50%;background:var(--jhak);box-shadow:0 0 0 .7vh var(--gaar)}
+.somoy .man{font-family:"Bhari",serif;font-weight:800;font-size:4.6vh;color:var(--sona);line-height:1}
+.drishyo.ache .somoy .gol,.drishyo.ache.somoy .gol{animation:phote .45s cubic-bezier(.3,1.5,.4,1) both;animation-delay:var(--d)}
+.drishyo.ache.somoy .man{animation:uthe .4s both;animation-delay:var(--d)}
+@keyframes phote{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes uthe{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
+.ukti .chinho-ukti{font-family:"Bhari",serif;font-weight:800;font-size:22vh;line-height:.8;color:var(--sona);margin-top:6vh}
+.ukti .ukti-lekha{font-family:"Bhari",serif;font-weight:800;font-size:5vh;line-height:1.25}
+.ukti .ukti-lekha small{display:block;font-family:"Hind Siliguri",sans-serif;font-weight:500;font-size:2.7vh;opacity:.75;margin-top:.8vh}
+
+/* ── জোড়ার পাতা ── */
+.jora{position:absolute;left:3vw;top:15.2vh;width:41vw;height:56vh;z-index:4;display:flex;flex-direction:column;gap:2vh}
+.jora figure{position:relative;flex:1;min-height:0;display:flex;align-items:center;gap:1.6vw;padding-left:5vh}
+.jora .kagoj-frem{position:relative;flex:none;width:20vw;height:100%;border-top-width:.7vh}
+.jora .kagoj-frem img{height:100%;object-fit:cover;object-position:left 12%}
+.jora figcaption{font-family:"Bhari",serif;font-weight:800;font-size:3.5vh;line-height:1.2}
+.jora figcaption small{display:block;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:2.6vh;color:var(--narm);margin-bottom:.4vh}
+.jora b{position:absolute;left:-.6vh;top:50%;margin-top:-3.2vh;z-index:2;width:6.4vh;height:6.4vh;border-radius:50%;display:grid;place-items:center;
+  background:var(--jhak);color:#fff;font-family:"Bhari",serif;font-weight:800;font-size:4.2vh;padding-top:.5vh;box-shadow:0 0 0 .7vh var(--pot1)}
+
+/* ── পাতা চোখে এলে ── */
+body.dekha .kagoj{animation:kagojAse .8s cubic-bezier(.2,.9,.2,1) both}
+@keyframes kagojAse{from{opacity:0;transform:translateY(6vh) scale(.96)}to{opacity:1;transform:none}}
+body.dekha .nombor{animation:phote .55s .45s cubic-bezier(.3,1.5,.4,1) both}
+body.dekha .jora figure{animation:joraAse .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*.18s)}
+@keyframes joraAse{from{opacity:0;transform:translateX(-6vw)}to{opacity:1;transform:none}}
+body.thir *,body.thir *::before,body.thir *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
