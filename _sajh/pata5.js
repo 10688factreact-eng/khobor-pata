@@ -10,6 +10,8 @@
   var THIR = !!Q.get('thir'); if (THIR) B.classList.add('thir');
   var ab = parseFloat(Q.get('abaran')); if (ab >= 0 && ab <= 0.6) document.documentElement.style.setProperty('--abaran', ab);
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  var BRAND = {anek: '"Anek Bangla"', baloo: '"Baloo Da 2"', serif: '"Noto Serif Bengali"', noto: '"Noto Sans Bengali"'}[Q.get('brand')];
+  if (BRAND) document.documentElement.style.setProperty('--brand-harf', BRAND);   // পরখ: ?brand=anek|baloo|serif
   var SEEMA = parseFloat(Q.get('seema') || B.dataset.seema || '150');   // লম্বা ভিডিও কত সেকেন্ড চলার পরে নামা আবার শুরু
   var VH = function () { return innerHeight / 100; };
   var dhire = function (s) { return new Promise(function (r) { setTimeout(r, s * 1000); }); };

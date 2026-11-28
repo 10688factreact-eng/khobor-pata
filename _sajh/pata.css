@@ -80,6 +80,9 @@ body{font-family:var(--harf,"Noto Sans Bengali"),"Hind Siliguri",sans-serif;colo
 
 /* ── পালা করে নড়া (১৩:০৯): ওপরের ফিতে → নিচের লেখা → মাথার ওপরের লেখা, একটা থামলে কয়েক সেকেন্ড পরে পরেরটা ──
    লেখার ওপর দিয়ে সোনালি ঝলক বয়ে যায়, নম্বর/ফিতে একটু ফুলে ওঠে, নিচের লাল দাগ ভরে ওঠে */
+/* ২৮ নভে সন্ধ্যা (অনুপ দার কথা: ই-কারের মাথা কাটছিল): ঝলকের রং লেখার খোপের ভেতরেই পড়ে, ি ী ৈ ৌ-র মাথা আর ু ূ ৃ-র পা
+   খোপের বাইরে যায়; তাই খোপে ওপরে-নিচে জায়গা, আর ঠিক ততটা উল্টো margin, যাতে লেখা যেখানে ছিল সেখানেই থাকে */
+.kagoj-matha .naam,.niche p,.upore h1{padding:.42em .08em .3em;margin:-.42em -.08em -.3em}
 .kagoj-matha .naam,.niche p,.upore h1{color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(100deg,#fff 0%,#fff 36%,#FFD27A 50%,#fff 64%,#fff 100%);background-size:260% 100%;background-position:100% 0}
 .nache.kagoj-matha .naam,.nache.niche p,.nache.upore h1{animation:jhilik 1.8s ease-in-out}

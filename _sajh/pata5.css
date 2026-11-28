@@ -8,6 +8,13 @@
 @font-face{font-family:"Noto Sans Bengali";font-weight:700;font-display:block;src:url(fonts/noto-sans-bengali-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
 @font-face{font-family:"Noto Sans Bengali";font-weight:700;font-display:block;src:url(fonts/noto-sans-bengali-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 
+@font-face{font-family:"Anek Bangla";font-weight:700;font-display:block;src:url(fonts/anek-bangla-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Anek Bangla";font-weight:700;font-display:block;src:url(fonts/anek-bangla-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Baloo Da 2";font-weight:700;font-display:block;src:url(fonts/baloo-da-2-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Baloo Da 2";font-weight:700;font-display:block;src:url(fonts/baloo-da-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Noto Serif Bengali";font-weight:700;font-display:block;src:url(fonts/noto-serif-bengali-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Noto Serif Bengali";font-weight:700;font-display:block;src:url(fonts/noto-serif-bengali-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
 :root{--jhak:#E8492E;--sada:#FFFFFF;--narm:rgba(255,255,255,.82);--kach:rgba(14,12,10,.46);--abaran:.22}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100vw;height:100vh;overflow:hidden;background:#111}
@@ -49,11 +56,11 @@ body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--sada
 .niche{position:absolute;left:4.5vw;top:var(--n-top,84.8vh);width:57vw;z-index:3;filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.6))}
 .niche small,.brand small{display:inline-block;font-weight:700;font-size:2.4vh;letter-spacing:.03em;color:var(--sada);
   background:var(--jhak);border-radius:.4vw;padding:.45vh .8vw .15vh;margin-bottom:.8vh}
-.niche h2{font-weight:700;font-size:4.7vh;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.niche h2{font-weight:700;font-size:4.7vh;line-height:1.18;white-space:nowrap}
 
 /* ── মাথার ওপরে: অনুপ দার নাম (লাল ফিতে) আর চ্যানেলের নাম (বড়) ── */
 .brand{position:absolute;left:58vw;top:6.2vh;z-index:3;filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.6))}
-.brand h1{font-weight:700;font-size:5.6vh;line-height:1.12;white-space:nowrap;letter-spacing:.01em}
+.brand h1{font-family:var(--brand-harf,"Noto Sans Bengali"),"Noto Sans Bengali",sans-serif;font-weight:700;font-size:5.6vh;line-height:1.12;white-space:nowrap;letter-spacing:.01em}
 
 /* ── দিন: ছোট, ডানের কোণে আরও ওপরে, মাথার ওপরের লেখা থেকে দূরে (১৭:৩৪) ── */
 .din{position:absolute;right:2.6vw;top:2.4vh;z-index:3;display:flex;align-items:center;gap:1.1vw;height:4.2vh;padding:0 1vw;border-radius:99px;
@@ -62,6 +69,9 @@ body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--sada
 .din span{font-family:"Hind Siliguri",sans-serif;font-weight:500;font-size:2vh;color:var(--narm);letter-spacing:.02em}
 
 /* ── পালা করে নড়া (সাজ ৪-এর মতো): ফিতে → নিচের লেখা → মাথার ওপরের লেখা ── */
+/* ঝলকের রং লেখার খোপের ভেতরেই পড়ে; বাংলা ি ী ৈ ৌ-র মাথা আর ু ূ ৃ-র পা খোপের বাইরে যায়, তাই খোপে ওপরে-নিচে জায়গা
+   (padding), আর ঠিক ততটা উল্টো margin, যাতে লেখা যেখানে ছিল সেখানেই থাকে (২৮ নভে সন্ধ্যা, অনুপ দার কথা: ই-কারের মাথা কাটছিল) */
+.kagoj-matha .naam,.niche h2,.brand h1{padding:.42em .08em .3em;margin:-.42em -.08em -.3em}
 .kagoj-matha .naam,.niche h2,.brand h1{color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(100deg,#fff 0%,#fff 36%,#FFD27A 50%,#fff 64%,#fff 100%);background-size:260% 100%;background-position:100% 0}
 .nache.kagoj-matha .naam,.nache.niche h2,.nache.brand h1{animation:jhilik 1.8s ease-in-out}
