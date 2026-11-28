@@ -5,6 +5,8 @@
   var B = document.body, Q = new URLSearchParams(location.search);
   var THIR = !!Q.get('thir'); if (THIR) B.classList.add('thir');
   var ab = parseFloat(Q.get('abaran')); if (ab >= 0 && ab <= 0.6) document.documentElement.style.setProperty('--abaran', ab);
+  var HARF = {anek: '"Anek Bangla"', noto: '"Noto Sans Bengali"', baloo: '"Baloo Da 2"', hind: '"Hind Siliguri"'}[Q.get('harf')];
+  if (HARF) document.documentElement.style.setProperty('--harf', HARF);
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   var frem = document.querySelector('.kagoj'), img = frem && frem.querySelector('.kagoj-bhitor'), chhobi = frem && frem.querySelector('img');
   var GHUR = parseInt(Q.get('ghur') || B.dataset.ghur || '1', 10); if (isNaN(GHUR)) GHUR = 1;   // কতবার নামা-ওঠা (০ = নামা নয়)
