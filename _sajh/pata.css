@@ -38,13 +38,14 @@ body{font-family:"Hind Siliguri",sans-serif;color:var(--sada);position:relative;
 .kagoj-matha .tottho{font-weight:500;font-size:2.8vh;color:var(--narm);white-space:nowrap}
 .kagoj-matha .bindu{width:.7vh;height:.7vh;border-radius:50%;background:var(--narm)}
 
-/* ── বড় কাগজ (১২:৫৭: লম্বায় আর চওড়ায় বড়, ভেতরের লাইন যেন স্পষ্ট); নিজে আস্তে নিচে নেমে আবার শিরোনামে ফেরে ── */
-.kagoj{position:absolute;left:3vw;top:14.4vh;width:46vw;height:66vh;z-index:2;border-radius:.9vw;overflow:hidden;background:#fff;
+/* ── কাগজ: অনুপ দার স্ক্রিনশট যে মাপের, বোর্ডে সেই মাপে (১৯২০ চওড়া পর্দা ধরে, ১৩:০৬); খোপের চেয়ে লম্বা হলে
+   নিজে আস্তে খবরের শেষ পর্যন্ত নেমে আবার শিরোনামে ফেরে (১২:৫৭)। মাপ যন্ত্র বসায় (--k-w, --k-h, --n-top) ── */
+.kagoj{position:absolute;left:3vw;top:14.4vh;width:var(--k-w,46vw);height:var(--k-h,66vh);z-index:2;border-radius:.9vw;overflow:hidden;background:#fff;
   box-shadow:0 2.6vh 6vh rgba(0,0,0,.45),0 0 0 .35vh rgba(255,255,255,.9)}
 .kagoj img{display:block;width:100%;height:auto;transform:translateY(0);will-change:transform}
 
 /* ── কাগজের নিচে বাংলা ── */
-.niche{position:absolute;left:3vw;top:82.6vh;width:49vw;z-index:3;display:flex;gap:1vw;align-items:stretch}
+.niche{position:absolute;left:3vw;top:var(--n-top,82.6vh);width:49vw;z-index:3;display:flex;gap:1vw;align-items:stretch}
 .niche::before{content:"";flex:none;width:.6vw;border-radius:99px;background:var(--jhak);margin:.6vh 0 .9vh}
 .niche p{font-weight:700;font-size:4.8vh;line-height:1.2;text-shadow:0 .3vh 1.2vh rgba(0,0,0,.55)}
 

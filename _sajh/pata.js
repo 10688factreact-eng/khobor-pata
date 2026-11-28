@@ -7,7 +7,7 @@
   var ab = parseFloat(Q.get('abaran')); if (ab >= 0 && ab <= 0.6) document.documentElement.style.setProperty('--abaran', ab);
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   var frem = document.querySelector('.kagoj'), img = frem && frem.querySelector('img');
-  var GHUR = parseInt(Q.get('ghur') || B.dataset.ghur || '1', 10) || 1;      // কতবার নামা-ওঠা
+  var GHUR = parseInt(Q.get('ghur') || B.dataset.ghur || '1', 10); if (isNaN(GHUR)) GHUR = 1;   // কতবার নামা-ওঠা (০ = নামা নয়)
   var SHURU = parseFloat(Q.get('shuru') || B.dataset.shuru || '10');        // পাতা আসার কত সেকেন্ড পরে
   var T = [];
   function thamo() { T.forEach(clearTimeout); T = []; if (img) { img.style.transition = 'none'; img.style.transform = 'translateY(0)'; } }
