@@ -71,7 +71,7 @@
           emit('chhoa'); return;
         }
         if (v.paused) { K.manuThama = false; v.play(); emit('chhoa'); }
-        else { K.manuThama = true; v.pause(); box.classList.add('jhilik'); setTimeout(function () { box.classList.remove('jhilik'); }, 380); emit('chhoa'); }
+        else { K.manuThama = true; v.pause(); emit('chhoa'); }
       });
     } else if (iframe) {                                 // কাগজের নিজের খোপ (X, ব্রাইটকোভ…): ভেতরে ছোঁয়া খোপের নিজের
       var f = document.createElement('iframe');
