@@ -1,4 +1,4 @@
-// খবর-পাতা ৫.১ (চেতন, ২৮ নভে ২০২৬ সন্ধ্যা; অনুপ দার নির্দেশ ১৬:৪৫-১৮:২১)। সাজ ৪-এর pata.js যেমন ছিল থাকে; এটা নতুন পাতার।
+// খবর-পাতা ৫.২ (চেতন; ৫.১ ২৮ নভে ২০২৬ সন্ধ্যা, অনুপ দার নির্দেশ ১৬:৪৫-১৮:২১; ৫.২ ২৯ নভে সকাল: কাগজ যতক্ষণ বোর্ডে ততক্ষণ ছন্দে ঘোরে)। সাজ ৪-এর pata.js যেমন ছিল থাকে; এটা নতুন পাতার।
 // তিন রকম পাতা: <body class="kagoj-pata | bhidio-pata | chhobi-pata">।
 //  • খবরের পাতা: কাগজ ছন্দে নামে — এক অনুচ্ছেদ মসৃণ গড়িয়ে থামে (চেতনের যন্ত্র আগেই অনুচ্ছেদের ফাঁক মেপে থামার জায়গা দেয়),
 //    পড়ার সময়, আবার। চলা বোর্ডের ছবি-যন্ত্রে (Web Animations, শুধু transform), থামা পুরো পিক্সেলে, তাই ঝাঁকুনি নেই।
@@ -133,11 +133,19 @@
     return K;
   }
 
-  // ───────── খবরের পাতা: ছন্দে নামা ─────────
+  // ───────── খবরের পাতা: ছন্দের চাকা (৫.২, ২৯ নভে সকাল, উনার কথা: "একবারই স্ক্রল হচ্ছে… নির্দিষ্ট টাইম অনুযায়ী স্ক্রল হতে থাকবে") ─────────
+  // পাতা যতক্ষণ বোর্ডে, ততক্ষণ ঘোরা চলে, দু'মিনিট হোক বা দশ মিনিট:
+  //   ১ম ঘোরা «পড়া»   : ১০ সেকেন্ড শিরোনামে, তারপর অনুচ্ছেদে অনুচ্ছেদে নামা (২.৬ সেকেন্ড পড়া), শেষে ৩ সেকেন্ড, শিরোনামে ফেরা।
+  //   জিরোনো           : শিরোনাম-ছবিতে ১৬ সেকেন্ড (মাথার লেখা পালা করে নড়তে থাকে, তাই পাতা স্থির লাগে না)।
+  //   ২য় ঘোরা «দাগে»  : শুধু রঙের দাগে দাগে থেমে থেমে (দাগ খোপের ওপর থেকে ~৩৮%-এ, ৪.৫ সেকেন্ড), শিরোনামে ফেরা। দাগ না থাকলে «ধীরে»।
+  //   ৩য় ঘোরা «ধীরে»  : পুরো খবর আবার, আরও ধীরে (পড়া ৩.৯ সেকেন্ড, গড়ানো ১.২৫ গুণ লম্বা)।
+  //   তারপর দাগে → ধীরে → দাগে …, প্রতিটার পরে জিরোনো। পাতা সরালে থামে, ফিরলে আবার গোড়া থেকে।
   var frem = document.querySelector('.kagoj'), bhitor = frem && frem.querySelector('.kagoj-bhitor'), dhakon = frem && frem.querySelector('.dhakon');
-  var GHUR = parseInt(Q.get('ghur') || B.dataset.ghur || '1', 10); if (isNaN(GHUR)) GHUR = 1;
+  var SIMA = Q.get('ghur') ? Math.max(1, parseInt(Q.get('ghur'), 10) || 1) : Infinity;   // পরখে কতবার ঘুরবে; না দিলে যতক্ষণ পাতা আছে
   var SHURU = parseFloat(Q.get('shuru') || B.dataset.shuru || '10');
   var BIRAM = parseFloat(Q.get('biram') || (dhakon && dhakon.dataset.biram) || '2.6');   // প্রতি থামায় পড়ার সময় (সেকেন্ড)
+  var BISRAM = parseFloat(Q.get('bisram') || B.dataset.bisram || '16');                  // প্রতি ঘোরার পরে শিরোনামে জিরোনো
+  var DAG_THAM = parseFloat(Q.get('dagtham') || '4.5');                                   // দাগের ঘোরায় প্রতি দাগে থামা
   var vBox = bhitor && bhitor.querySelector('.bhitor-bhidio'), vK = vBox ? Khelna(vBox) : null, vHolo = false;
   var agro = frem && frem.querySelector('.agrogoti i');
   var dhap = 0, ekhon = 0, chalu = null, chaluA = null;
@@ -188,41 +196,61 @@
     var my = dhap;
     bol('থামা', 'ভিডিওর কাছে');
     return new Promise(function (res) {
-      var gelo = false; function ses() { if (!gelo) { gelo = true; res(); } }
+      var gelo = false, T = []; function ses() { if (!gelo) { gelo = true; T.forEach(clearTimeout); res(); } }
       vK.off(); vK.on('shesh', ses); vK.on('seema', ses); vK.on('bhul', ses);
+      if (vK.v && vK.v.error) { bol('ভিডিও', 'আসেনি, এগোনো'); return ses(); }        // আগেই ভুল হয়ে আছে: দাঁড়িয়ে থাকা নয়
       vK.chalao();
+      // কাগজ কখনো আটকে থাকে না (৫.২): ১২ সেকেন্ডে চলা শুরু না হলে এগোনো; আর সীমা + ১৫ সেকেন্ড পেরোলে এগোনো,
+      // শুধু উনি নিজে থামিয়ে রাখলে (manuThama) অপেক্ষা চলে, কারণ তখন উনি ছবিটা দেখিয়ে কথা বলছেন।
+      if (vK.v) T.push(setTimeout(function () { if (vK.v.currentTime < .2 && !vK.manuThama) { bol('ভিডিও', 'চলা শুরু হলো না, এগোনো'); ses(); } }, ms(12000)));
+      (function pahara() { T.push(setTimeout(function () { if (vK.manuThama) pahara(); else ses(); }, ms((SEEMA + 15) * 1000))); })();
     }).then(function () { if (my !== dhap) throw 0; vHolo = true; return opekkha(1.5); })
       .then(function () { if (vK.v && !vK.v.paused) vK.v.pause(); });
+  }
+  function dagGulo() {                                    // দাগের থামা, পর্দার পিক্সেলে: দাগটা খোপের ওপর থেকে ~৩৮%-এ আসে
+    var F = frem.clientHeight, S = sesh(), k = gun(), out = [];
+    (dhakon.dataset.dag || '').split(',').forEach(function (x) {
+      var y = parseFloat(x); if (isNaN(y)) return;
+      var t = purno(Math.min(S, Math.max(0, y * k - F * .38)));
+      if (t < F * .15) return;                                                 // প্রথম পর্দার দাগ জিরোনোর সময়েই দেখা যায়
+      if (out.length && t - out[out.length - 1].y < F * .3) return;
+      out.push({ y: t, dag: true });
+    });
+    return out;
+  }
+  function ghora(list, pora, gGun) {                      // এক ঘোরা: থামায় থামায় নামা, তারপর আস্তে শিরোনামে ফেরা
+    var q = Promise.resolve();
+    list.forEach(function (t) {
+      q = q.then(function () {
+        var F = frem.clientHeight, gap = Math.abs(t.y - ekhon);
+        return garao(t.y, (1.15 + 1.35 * Math.min(t.dag ? 2 : 1.2, gap / F)) * gGun);
+      }).then(function () {
+        if (t.bhidio && !vHolo) return bhidioChalao();
+        if (t.dag) return opekkha(DAG_THAM);
+        return opekkha(t.y >= sesh() - 1 ? 3 : pora);
+      });
+    });
+    return q.then(function () { var s = sesh(); return garao(0, Math.min(6, Math.max(2.6, s / 1500)) * gGun, 'cubic-bezier(.65,0,.35,1)'); });
   }
   function thamo() { dhap++; if (bhitor) bosao(0); if (vK) vK.thamao(); }
   function cholo() {
     thamo(); if (!bhitor || THIR) return;
-    var my = dhap;
+    var my = dhap, n = 0;
     var imgs = [].slice.call(dhakon.querySelectorAll('img'));
     var tayri = Promise.all(imgs.map(function (im) {   // ছবি আসা আর খোলা (decode) শেষ হলে তবে মাপ
       return (im.decode ? im.decode() : Promise.resolve()).catch(function () {});
     }));
-    var p = Promise.race([tayri, dhire(8)]).then(function () { return opekkha(SHURU); });
-    var ghur = Math.max(GHUR, 1);
-    for (var g = 0; g < ghur; g++) {
-      p = p.then(function () {
-        var list = thamaGulo(), q = Promise.resolve();
-        bol('থামা', list.length + 'টা' + (vBox ? ', ভিডিও: ' + (vHolo ? 'দেখা হয়ে গেছে' : 'আছে') : ''));
-        list.forEach(function (t, i) {
-          q = q.then(function () {
-            var F = frem.clientHeight, gap = Math.abs(t.y - ekhon);
-            return garao(t.y, 1.15 + 1.35 * Math.min(1.2, gap / F));
-          }).then(function () {
-            if (t.bhidio && !vHolo) return bhidioChalao();
-            return opekkha(t.y >= sesh() - 1 ? 3 : BIRAM);
-          });
-        });
-        if (GHUR === 0) return q;
-        return q.then(function () { var s = sesh(); return garao(0, Math.min(6, Math.max(2.6, s / 1500)), 'cubic-bezier(.65,0,.35,1)'); })
-          .then(function () { return opekkha(20); });
-      });
+    function ekGhora() {
+      if (my !== dhap || n >= SIMA) return;
+      if (sesh() < 2) { bol('ঘোরা', 'নামার মতো খবর নেই'); return; }
+      var dg = dagGulo(), nam = n === 0 ? 'পড়া' : (n % 2 === 1 && dg.length ? 'দাগে' : 'ধীরে'), q;
+      n++;
+      if (nam === 'দাগে') q = ghora(dg, 0, 1.1);
+      else q = ghora(thamaGulo(), nam === 'পড়া' ? BIRAM : BIRAM * 1.5, nam === 'পড়া' ? 1 : 1.25);
+      bol('ঘোরা', n + ' (' + nam + ')' + (dg.length ? ', দাগ ' + dg.length + 'টা' : ', দাগ নেই') + (vBox ? ', ভিডিও: ' + (vHolo ? 'দেখা হয়ে গেছে' : 'আছে') : ''));
+      return q.then(function () { bol('ঘোরা', n + ' শেষ, শিরোনামে জিরোনো'); return opekkha(BISRAM); }).then(ekGhora);
     }
-    p.catch(function () {});
+    Promise.race([tayri, dhire(8)]).then(function () { return opekkha(SHURU); }).then(ekGhora).catch(function () {});
   }
 
   // ───────── ভিডিওর পাতা ─────────
@@ -278,5 +306,5 @@
   }
   if (document.visibilityState === 'visible') shuru(); else bol('পাতা', 'লুকোনো (শুরুতে)');
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') shuru(); else lukano(); });
-  window.khoborPata5 = { vK: vK, bhidio: bhidio, thamaGulo: thamaGulo };
+  window.khoborPata5 = { vK: vK, bhidio: bhidio, thamaGulo: thamaGulo, dagGulo: dagGulo };
 })();
