@@ -12,11 +12,16 @@
   box-shadow:0 10px 24px rgba(70,45,20,.22);border:3px solid #FBF7EE}
 .ghor .chhobi{position:absolute;inset:0}
 .ghor.kagoj{background:#fff}
-.ghor.kagoj img{object-position:50% 0}
+.ghor.kagoj .chhobi{bottom:116px;background:#fff}
+.ghor.kagoj img{object-fit:contain;object-position:50% 0}
+.ghor.kagoj .patti{background:var(--kagoj);padding-top:12px;border-top:2px solid #E5D6BC}
+.ghor.boro .patti{display:flex;align-items:baseline;gap:24px;padding:22px 22px 18px 92px;
+  background:linear-gradient(to top,rgba(251,247,238,.97) 72%,rgba(251,247,238,0))}
 .ghor .patti{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 12px 92px;
   background:linear-gradient(to top,rgba(251,247,238,.98) 62%,rgba(251,247,238,0))}
 .ghor .nam{font-family:var(--shiro);font-weight:700;font-size:42px;line-height:1.35;color:var(--kali)}
 .ghor .chhoto{font-size:26px;line-height:1.4;color:var(--dhusor)}
+.ghor .chhoto .sn{font-family:var(--shiro);font-weight:700;color:var(--kali)}
 .ghor .kagojer{position:absolute;top:12px;background:var(--lal);color:#fff;font-size:22px;line-height:1.45;padding:2px 14px 0;border-radius:10px}
 .dag{position:absolute;left:20px;bottom:24px;width:58px;height:58px;border-radius:50%;background:var(--lal);color:#fff;
   font-family:var(--shiro);font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:5px}
@@ -41,17 +46,17 @@
   <div class="brand">এটাই <b>Reality</b></div>
   <div class="shirsho shiro">শুনানিতে «সব ঠিক», চিঠিতে <em>আসল হিসাব</em></div>
   <div class="ghor " style="left:44px;top:170px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/An_aerial_view_of_the_Pentagon_as_seen_from_a_Marine_Corps_CH-46_Sea_Knight_helicopter%2C_July_8%2C_2011_110708-M-KS211-116.jpg/1920px-An_aerial_view_of_the_Pentagon_as_seen_from_a_Marine_Corps_CH-46_Sea_Knight_helicopter%2C_July_8%2C_2011_110708-M-KS211-116.jpg" alt="" style="object-position:50% 55%"></div>
-    <div class="patti"><div class="dag">১</div><div class="nam">নৌসচিবের চিঠি</div><div class="chhoto bn">সেপ্টেম্বর: লিংকনের বহরে ৮ চেষ্টা</div></div></div>
+    <div class="patti"><div class="dag">১</div><div class="nam">নৌসচিবের চিঠি</div><div class="chhoto bn">সেপ্টেম্বর: লিংকনের বহরে <span class="sn">৮</span> চেষ্টা</div></div></div>
   <div class="ghor " style="left:644px;top:170px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Capitol_Building_Full_View.jpg/1920px-Capitol_Building_Full_View.jpg" alt="" style="object-position:50% 40%"></div>
     <div class="patti"><div class="dag">২</div><div class="nam">১৭ নভেম্বর, সিনেট</div><div class="chhoto bn">নৌসচিব: খবর «অসৎ», ব্যবস্থা সফল</div></div></div>
   <div class="ghor kagoj" style="left:1244px;top:170px;width:632px"><div class="chhobi"><img src="k2.jpg" alt="" style="object-position:50% 0"></div><div class="kagojer bn" style="right:14px">৭ ডিসেম্বর</div>
     <div class="patti"><div class="dag">৩</div><div class="nam">ডাকওয়ার্থের প্রশ্ন</div><div class="chhoto bn">শুনানির পরেই লিখে জানতে চাইলেন</div></div></div>
   <div class="ghor kagoj" style="left:1244px;top:620px;width:632px"><div class="chhobi"><img src="k3.jpg" alt="" style="object-position:50% 0"></div><div class="kagojer bn" style="left:14px">৮ ডিসেম্বর</div>
-    <div class="patti"><div class="dag">৪</div><div class="nam">নৌবাহিনীর জবাব</div><div class="chhoto bn">৯ বহর · ১৪ মৃত্যু · ১২৪ চেষ্টা</div></div></div>
+    <div class="patti"><div class="dag">৪</div><div class="nam">নৌবাহিনীর জবাব</div><div class="chhoto bn"><span class="sn">৯</span> বহর · <span class="sn">১৪</span> মৃত্যু · <span class="sn">১২৪</span> চেষ্টা</div></div></div>
   <div class="ghor " style="left:644px;top:620px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/US_Navy_070206-N-3729H-559_The_Nimitz-class_aircraft_carrier_USS_John_C._Stennis_%28CVN_74%29_and_the_entire_John_C._Stennis_Carrier_Strike_Group_%28JCSSG%29%2C_transit_in_formation_during_a_photo_exercise_showcasing_the_Stennis_Carrier.jpg/1920px-thumbnail.jpg" alt="" style="object-position:50% 50%"></div>
-    <div class="patti"><div class="dag">৫</div><div class="nam">বহর মানে কী</div><div class="chhoto bn">রণতরী আর সঙ্গী যুদ্ধজাহাজ, ৬-৭ হাজার মানুষ</div></div></div>
+    <div class="patti"><div class="dag">৫</div><div class="nam">বহর মানে কী</div><div class="chhoto bn">রণতরী আর সঙ্গী যুদ্ধজাহাজ, <span class="sn">৬-৭</span> হাজার মানুষ</div></div></div>
   <div class="ghor shesh" style="left:44px;top:620px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/USS_George_H.W._Bush_%28CVN-77%29_%28cropped%29.jpg/1920px-USS_George_H.W._Bush_%28CVN-77%29_%28cropped%29.jpg" alt="" style="object-position:50% 50%"></div>
-    <div class="patti"><div class="dag">৬</div><div class="nam">যুদ্ধে যাওয়া ৫ বহর</div><div class="chhoto bn">৮ মৃত্যু, ৫৯ চেষ্টা · জর্জ বুশে ৪</div></div></div>
+    <div class="patti"><div class="dag">৬</div><div class="nam">যুদ্ধে যাওয়া ৫ বহর</div><div class="chhoto bn"><span class="sn">৮</span> মৃত্যু, <span class="sn">৫৯</span> চেষ্টা · জর্জ বুশে <span class="sn">৪</span></div></div></div>
   <div class="tg" style="left:599px;top:348px"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="tg" style="left:1199px;top:348px"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="tg" style="left:1529px;top:573px;transform:rotate(90deg)"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
