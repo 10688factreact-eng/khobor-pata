@@ -1,66 +1,37 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>০৩ · বোর্ড ২ · শুনানি থেকে হিসাব</title>
+<title>০৩ · বোর্ড ২ · কাগজ আর বহর</title>
 <link rel="stylesheet" href="../_sajh/prez.css">
 <style>
-/* নমুনা ৪-এর সাজ (উনার কথা ৯ ডিসে ১১:৪৭): ছবি বড়, ক্রিম কম, ওপরে শুধু চ্যানেল আর এক লাইন */
-.brand{top:22px;font-size:28px}
-.shirsho{position:absolute;left:44px;top:58px;font-size:62px;line-height:1.4;white-space:nowrap}
-.shirsho em{font-style:normal;color:var(--sona)}
-.ghor{position:absolute;height:418px;border-radius:20px;overflow:hidden;background:#d9ccb4;
-  box-shadow:0 10px 24px rgba(70,45,20,.22);border:3px solid #FBF7EE}
-.ghor .chhobi{position:absolute;inset:0}
-.ghor.kagoj{background:#fff}
-.ghor.kagoj .chhobi{bottom:116px;background:#fff}
-.ghor.kagoj img{object-fit:contain;object-position:50% 0}
-.ghor.kagoj .patti{background:var(--kagoj);padding-top:12px;border-top:2px solid #E5D6BC}
-.ghor.boro .patti{display:flex;align-items:baseline;gap:24px;padding:22px 22px 18px 92px;
-  background:linear-gradient(to top,rgba(251,247,238,.97) 72%,rgba(251,247,238,0))}
-.ghor .patti{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 12px 92px;
-  background:linear-gradient(to top,rgba(251,247,238,.98) 62%,rgba(251,247,238,0))}
-.ghor .nam{font-family:var(--shiro);font-weight:700;font-size:42px;line-height:1.35;color:var(--kali)}
-.ghor .chhoto{font-size:26px;line-height:1.4;color:var(--dhusor)}
-.ghor .chhoto .sn{font-family:var(--shiro);font-weight:700;color:var(--kali)}
-.ghor .kagojer{position:absolute;top:12px;background:var(--lal);color:#fff;font-size:22px;line-height:1.45;padding:2px 14px 0;border-radius:10px}
-.dag{position:absolute;left:20px;bottom:24px;width:58px;height:58px;border-radius:50%;background:var(--lal);color:#fff;
-  font-family:var(--shiro);font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:5px}
-.ghor.shesh{border-color:var(--sona)} .ghor.shesh .dag{background:var(--sona)} .ghor.shesh .nam{color:var(--sona)}
-.tg{position:absolute;z-index:4;width:62px;height:62px;border-radius:50%;background:var(--kagoj);border:3px solid var(--kali);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(60,40,20,.25)}
-.tg svg{width:34px;height:34px}
-.hisab{position:absolute;height:418px;border-radius:20px;background:var(--kagoj);border:3px dashed #CDB48A;padding:26px 36px}
-.hisab .lbl{font-size:30px;color:var(--dhusor);line-height:1.45}
-.hisab .sonkha{font-family:var(--shiro);font-weight:700;font-size:76px;line-height:1.3}
-.hisab .sonkha small{font-size:32px;font-family:var(--bn);font-weight:500;color:var(--dhusor)}
-.hisab .kom{position:absolute;right:26px;bottom:26px;background:var(--lal);color:#fff;font-family:var(--shiro);font-weight:700;font-size:32px;padding:6px 20px;border-radius:12px;line-height:1.45}
-.hisab .dag{bottom:24px;left:24px}
-.tulona{display:grid;grid-template-columns:1fr auto auto;column-gap:26px;row-gap:4px;align-items:baseline;margin-top:6px}
-.tulona .k{font-size:30px;line-height:1.45;color:var(--kali)}
-.tulona .s{font-family:var(--shiro);font-weight:700;font-size:48px;line-height:1.3;text-align:right}
-.tulona .s small{font-size:24px;font-family:var(--bn);font-weight:500;color:var(--dhusor)}
-.tulona .shir{font-size:22px;color:var(--dhusor);line-height:1.4;text-align:right}
-
+/* দ্বিতীয় সাজ (৯ ডিসে ১২:০৮): শিরোনাম নেই, ছবির নিচে লেখা নেই, শুধু নম্বর; রং ফ্রেমে, নম্বরে, তীরে */
+.ghor{position:absolute;padding:7px;border-radius:26px;background:var(--c);
+  box-shadow:0 16px 34px -10px var(--c),0 4px 10px rgba(60,40,20,.18)}
+.ghor .bhitor{position:absolute;inset:7px;border-radius:19px;overflow:hidden;border:3px solid #FBF7EE;background:#d9ccb4}
+.ghor .bhitor img{width:100%;height:100%;object-fit:cover;display:block}
+.ghor.kagoj .bhitor{background:#fff}
+.ghor.kagoj .bhitor img{object-fit:contain;object-position:50% 50%;padding:10px 14px}
+.nombor{position:absolute;left:-16px;top:-16px;z-index:5;width:86px;height:86px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--c);
+  border:5px solid #FBF7EE;box-shadow:0 8px 18px rgba(40,25,10,.35);
+  color:#fff;font-family:var(--shiro);font-weight:700;font-size:48px;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding-top:7px}
+.tarikh{position:absolute;right:20px;bottom:18px;z-index:4;background:var(--c);color:#fff;font-size:24px;line-height:1.45;
+  padding:3px 16px 1px;border-radius:12px;box-shadow:0 4px 10px rgba(40,25,10,.25)}
+.tg{position:absolute;z-index:6;width:74px;height:74px;border-radius:50%;
+  background:linear-gradient(135deg,var(--a),var(--b));border:5px solid #FBF7EE;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(40,25,10,.3)}
+.tg svg{width:38px;height:38px}
+.brand{top:auto;bottom:8px;left:44px;font-size:24px}
 </style></head>
 <body><div id="mancha">
+  <div class="ghor kagoj" style="--c:#B3261E;left:40px;top:34px;width:887px;height:468px"><div class="bhitor"><img src="k1.jpg" alt=""></div><div class="tarikh bn">৭ ডিসেম্বর</div><div class="nombor">১</div></div>
+  <div class="ghor kagoj" style="--c:#1F4E79;left:1003px;top:34px;width:887px;height:468px"><div class="bhitor"><img src="k2.jpg" alt=""></div><div class="tarikh bn">৭ ডিসেম্বর</div><div class="nombor">২</div></div>
+  <div class="ghor kagoj" style="--c:#16767A;left:1003px;top:566px;width:887px;height:468px"><div class="bhitor"><img src="k3.jpg" alt=""></div><div class="tarikh bn">৮ ডিসেম্বর</div><div class="nombor">৩</div></div>
+  <div class="ghor" style="--c:#6D3B7A;left:40px;top:566px;width:887px;height:468px"><div class="bhitor"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/US_Navy_070206-N-3729H-559_The_Nimitz-class_aircraft_carrier_USS_John_C._Stennis_%28CVN_74%29_and_the_entire_John_C._Stennis_Carrier_Strike_Group_%28JCSSG%29%2C_transit_in_formation_during_a_photo_exercise_showcasing_the_Stennis_Carrier.jpg/1920px-thumbnail.jpg" alt="" style="object-position:50% 50%"></div><div class="nombor">৪</div></div>
+  <div class="tg" style="--a:#B3261E;--b:#1F4E79;left:928px;top:231px"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="tg" style="--a:#1F4E79;--b:#16767A;left:1409px;top:497px;transform:rotate(90deg)"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="tg" style="--a:#16767A;--b:#6D3B7A;left:928px;top:763px;transform:rotate(180deg)"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="brand">এটাই <b>Reality</b></div>
-  <div class="shirsho shiro">শুনানিতে «সব ঠিক», চিঠিতে <em>আসল হিসাব</em></div>
-  <div class="ghor " style="left:44px;top:170px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/An_aerial_view_of_the_Pentagon_as_seen_from_a_Marine_Corps_CH-46_Sea_Knight_helicopter%2C_July_8%2C_2011_110708-M-KS211-116.jpg/1920px-An_aerial_view_of_the_Pentagon_as_seen_from_a_Marine_Corps_CH-46_Sea_Knight_helicopter%2C_July_8%2C_2011_110708-M-KS211-116.jpg" alt="" style="object-position:50% 55%"></div>
-    <div class="patti"><div class="dag">১</div><div class="nam">নৌসচিবের চিঠি</div><div class="chhoto bn">সেপ্টেম্বর: লিংকনের বহরে <span class="sn">৮</span> চেষ্টা</div></div></div>
-  <div class="ghor " style="left:644px;top:170px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Capitol_Building_Full_View.jpg/1920px-Capitol_Building_Full_View.jpg" alt="" style="object-position:50% 40%"></div>
-    <div class="patti"><div class="dag">২</div><div class="nam">১৭ নভেম্বর, সিনেট</div><div class="chhoto bn">নৌসচিব: খবর «অসৎ», ব্যবস্থা সফল</div></div></div>
-  <div class="ghor kagoj" style="left:1244px;top:170px;width:632px"><div class="chhobi"><img src="k2.jpg" alt="" style="object-position:50% 0"></div><div class="kagojer bn" style="right:14px">৭ ডিসেম্বর</div>
-    <div class="patti"><div class="dag">৩</div><div class="nam">ডাকওয়ার্থের প্রশ্ন</div><div class="chhoto bn">শুনানির পরেই লিখে জানতে চাইলেন</div></div></div>
-  <div class="ghor kagoj" style="left:1244px;top:620px;width:632px"><div class="chhobi"><img src="k3.jpg" alt="" style="object-position:50% 0"></div><div class="kagojer bn" style="left:14px">৮ ডিসেম্বর</div>
-    <div class="patti"><div class="dag">৪</div><div class="nam">নৌবাহিনীর জবাব</div><div class="chhoto bn"><span class="sn">৯</span> বহর · <span class="sn">১৪</span> মৃত্যু · <span class="sn">১২৪</span> চেষ্টা</div></div></div>
-  <div class="ghor " style="left:644px;top:620px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/US_Navy_070206-N-3729H-559_The_Nimitz-class_aircraft_carrier_USS_John_C._Stennis_%28CVN_74%29_and_the_entire_John_C._Stennis_Carrier_Strike_Group_%28JCSSG%29%2C_transit_in_formation_during_a_photo_exercise_showcasing_the_Stennis_Carrier.jpg/1920px-thumbnail.jpg" alt="" style="object-position:50% 50%"></div>
-    <div class="patti"><div class="dag">৫</div><div class="nam">বহর মানে কী</div><div class="chhoto bn">রণতরী আর সঙ্গী যুদ্ধজাহাজ, <span class="sn">৬-৭</span> হাজার মানুষ</div></div></div>
-  <div class="ghor shesh" style="left:44px;top:620px;width:572px"><div class="chhobi"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/USS_George_H.W._Bush_%28CVN-77%29_%28cropped%29.jpg/1920px-USS_George_H.W._Bush_%28CVN-77%29_%28cropped%29.jpg" alt="" style="object-position:50% 50%"></div>
-    <div class="patti"><div class="dag">৬</div><div class="nam">যুদ্ধে যাওয়া ৫ বহর</div><div class="chhoto bn"><span class="sn">৮</span> মৃত্যু, <span class="sn">৫৯</span> চেষ্টা · জর্জ বুশে <span class="sn">৪</span></div></div></div>
-  <div class="tg" style="left:599px;top:348px"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="tg" style="left:1199px;top:348px"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="tg" style="left:1529px;top:573px;transform:rotate(90deg)"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="tg" style="left:1199px;top:798px;transform:rotate(180deg)"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="tg" style="left:599px;top:798px;transform:rotate(180deg)"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#B3261E" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="sutro bn" style="left:auto;right:28px;bottom:6px;font-size:16px">কাগজ: Navy Times, CBS News · ছবি: মার্কিন নৌবাহিনী, মার্কিন মেরিন কোর, Wikimedia Commons</div>
+  <div class="sutro bn" style="left:auto;right:30px;bottom:8px;font-size:17px">কাগজ: Stars and Stripes, Navy Times, CBS News · ছবি: মার্কিন নৌবাহিনী, Wikimedia Commons</div>
 </div><script src="../_sajh/prez.js"></script></body></html>
