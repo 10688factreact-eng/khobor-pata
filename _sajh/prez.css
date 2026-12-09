@@ -1,5 +1,5 @@
 /* চেতনের প্রেজেন্টেশন-বোর্ড (৯ ডিসে ২০২৬): ক্রিম পট, গাঢ় রং শুধু ধারে আর লেখায়।
-   মঞ্চ ১৯২০×১০৮০, যেকোনো পর্দায় মাপমতো ছোট-বড় হয় (prez.js)। */
+   মঞ্চ ১৯২০×১০৮০, যেকোনো পর্দায় মাপমতো ছোট-বড় হয় (prez.js); বোর্ডের অ্যাপের A−/A+ গোটা বোর্ড ছোট-বড় করে। */
 @font-face{font-family:"Anek Bangla";font-weight:700;font-display:block;src:url(fonts/anek-bangla-bengali-800-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
 @font-face{font-family:"Anek Bangla";font-weight:700;font-display:block;src:url(fonts/anek-bangla-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:"Hind Siliguri";font-weight:500;font-display:block;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
@@ -18,9 +18,10 @@
   --hat:"Atma","Hind Siliguri",cursive; --chhap:"Tiro Bangla","Noto Serif Bengali",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--krim)}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--krim);overscroll-behavior:none}
+/* মঞ্চ fixed (৯ ডিসে ১৩:০৪ সারাই): বড় মঞ্চ পাতাকে চওড়া করে না, তাই বোর্ডের অ্যাপে আর কাটে না */
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-#mancha{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;
+#mancha{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;
   transform:translate(-50%,-50%);overflow:hidden;color:var(--kali);font-family:var(--bn);
   background:
     radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.55),transparent 60%),
